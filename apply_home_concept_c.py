@@ -85,7 +85,6 @@ TRANSLATIONS = {
 }
 
 LINKS = {
-    '.hero-inner .button': 'about/our-ambition/',
     '.business-photo': 'our-business/move/',
     '.investor-photo': 'investor-relations/home/',
     '.documents a:nth-of-type(1)': 'investor-relations/document/yearly-reports/',
@@ -115,19 +114,18 @@ def render(lang: str):
     old_video.extract()
 
     new_sections = [section.extract() for section in prototype.select('main > section')]
+    original_hero = BeautifulSoup(
+        (ROOT / 'design' / f'home-original-hero-{lang}.html').read_text(encoding='utf8'),
+        'html.parser',
+    ).select_one('section.hero')
+    assert original_hero
+    old_video.attrs.pop('class', None)
+    original_hero.select_one('video').replace_with(old_video)
+    new_sections[0] = original_hero
     for section in list(main.find_all('section', recursive=False)):
         section.decompose()
     for section in new_sections:
         main.append(section)
-
-    hero = main.select_one('.hero')
-    hero.select_one('.hero-img').replace_with(old_video)
-    hero.video['class'] = ['hero-video-c']
-    hero['aria-label'] = 'วิดีโอแนะนำ BTS Group' if lang == 'th' else 'BTS Group corporate video'
-    hero.select_one('.hero-bottom span').string = 'BTS GROUP / 2026'
-    scroll = hero.select_one('.hero-bottom span:last-child')
-    scroll.name = 'a'
-    scroll['href'] = '#story'
 
     asset_paths = {
         'assets/move-glam.webp': '/assets/business/move-glam.webp',
@@ -201,8 +199,10 @@ def render(lang: str):
                 'กิจกรรมบริจาคเลือด BTS Group': 'BTS Group blood donation activity',
             }.get(img.get('alt', ''), img.get('alt', ''))
 
-    for node in main.select('[class]'):
-        node['class'] = [f'c-{cls}' if cls in PROTOTYPE_CLASSES else cls for cls in node['class']]
+    for section in main.find_all('section', recursive=False)[1:]:
+        for node in [section, *section.select('[class]')]:
+            if node.has_attr('class'):
+                node['class'] = [f'c-{cls}' if cls in PROTOTYPE_CLASSES else cls for cls in node['class']]
 
     page.html['data-v'] = 'c'
     page.body['class'] = list(dict.fromkeys(page.body.get('class', []) + ['ttw-home']))

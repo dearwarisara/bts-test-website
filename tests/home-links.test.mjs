@@ -6,9 +6,11 @@ const root=new URL('../dist/',import.meta.url);
 for(const lang of ['th','en']){
  const html=readFileSync(new URL(`${lang}/home/index.html`,root),'utf8');
 
- test(`${lang}: concept C keeps the original BTS film and finance figures`,()=>{
-  assert.match(html,/<section\b[^>]*class="c-hero"/);
-  assert.match(html,/<video\b[^>]*class="hero-video-c"[\s\S]*?video-banner\.mp4/);
+ test(`${lang}: original banner and BTS film sit above the concept C scenes`,()=>{
+  assert.match(html,/<section\b[^>]*class="hero"/);
+  assert.match(html,/<video\b[^>]*id="hero-video"[\s\S]*?video-banner\.mp4/);
+  assert.match(html,/<div class="hero-brand-copy"><h1[^>]*><span><b>B<\/b>orderless<\/span><span><b>T<\/b>ransform<\/span><span><b>S<\/b>olutions<\/span><\/h1>/);
+  assert.match(html,/<a\b[^>]*class="hero-scroll-cue"/);
   assert.match(html,/<section\b[^>]*class="c-investor"/);
   for(const value of ['7,492','2,822','(388)']) assert.ok(html.includes(value));
   for(const asset of ['financial-architecture-panel.png','business/move-glam.webp'])
