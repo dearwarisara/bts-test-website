@@ -86,7 +86,6 @@ TRANSLATIONS = {
 
 LINKS = {
     '.hero-inner .button': 'about/our-ambition/',
-    '.story-copy .text-action': 'our-business/business-overview/',
     '.business-photo': 'our-business/move/',
     '.investor-photo': 'investor-relations/home/',
     '.documents a:nth-of-type(1)': 'investor-relations/document/yearly-reports/',

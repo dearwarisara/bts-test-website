@@ -15,6 +15,14 @@ for(const lang of ['th','en']){
    assert.ok(existsSync(new URL(`assets/${asset}`,root)));
  });
 
+ test(`${lang}: city story omits the three marked elements`,()=>{
+  const story=html.match(/<section\b[^>]*class="c-story"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(story,'Missing city story');
+  assert.doesNotMatch(story,/c-chip|c-text-action|story-route/);
+  assert.match(story,/<h2>\s*(?:เรา|We)/);
+  assert.match(story,/c-story-visual/);
+ });
+
  test(`${lang}: business controls and featured photo point to local pages`,()=>{
   for(const slug of ['move','mix','match']){
    const tag=[...html.matchAll(/<button\b[^>]*>/g)].map(m=>m[0]).find(t=>t.includes(`data-business="${slug}"`));

@@ -14,6 +14,7 @@ body.ttw-home .hero p{color:#fff}
 body.ttw-home main#main .button-white{background:#fff;color:#075497;border:1px solid #fff;box-shadow:0 9px 28px #031d3f32}
 body.ttw-home main#main .button-white:hover{background:#d9eefc}
 body.ttw-home .story{min-height:780px}
+body.ttw-home .story-copy h2{margin-top:0}
 body.ttw-home .story-visual{border-radius:180px 180px 25px 25px}
 body.ttw-home .business-stage{box-shadow:0 25px 55px #0422413b}
 body.ttw-home .business-tab{width:100%;font-family:OzoneX,BTS,sans-serif;text-align:left;background:none;border:0;border-bottom:1px solid #d3e0ec;cursor:pointer;color:inherit}
