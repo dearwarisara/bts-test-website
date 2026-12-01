@@ -1,0 +1,65 @@
+/* The chosen C composition uses the real BTS film, never a zooming image. */
+body.ttw-home{font-family:OzoneX,BTS,sans-serif;color:#0a294d}
+body.ttw-home main#main{display:block;overflow:hidden}
+body.ttw-home main#main .hero{position:relative;height:calc(100svh - 82px);min-height:680px;max-height:940px;isolation:isolate;background:#061b36;overflow:hidden}
+body.ttw-home .hero-video-c{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;z-index:0}
+body.ttw-home .hero-shade{z-index:1;background:linear-gradient(180deg,rgba(5,26,52,.3),rgba(4,24,48,.48)),linear-gradient(90deg,rgba(3,22,47,.36),rgba(3,22,47,.08) 55%,rgba(3,22,47,.33))}
+body.ttw-home .hero-rings{z-index:2;mix-blend-mode:screen;opacity:.32}
+body.ttw-home .hero-inner{z-index:3}
+body.ttw-home .hero h1{color:#fff;font-family:OzoneX,BTS,sans-serif;font-weight:700}
+body.ttw-home .hero h1 span{color:#fff}
+body.ttw-home .hero h1 span:nth-child(2){color:#c7e5f7}
+body.ttw-home .hero-bottom{z-index:3}
+body.ttw-home .hero p{color:#fff}
+body.ttw-home main#main .button-white{background:#fff;color:#075497;border:1px solid #fff;box-shadow:0 9px 28px #031d3f32}
+body.ttw-home main#main .button-white:hover{background:#d9eefc}
+body.ttw-home .story{min-height:780px}
+body.ttw-home .story-visual{border-radius:180px 180px 25px 25px}
+body.ttw-home .business-stage{box-shadow:0 25px 55px #0422413b}
+body.ttw-home .business-tab{width:100%;font-family:OzoneX,BTS,sans-serif;text-align:left;background:none;border:0;border-bottom:1px solid #d3e0ec;cursor:pointer;color:inherit}
+body.ttw-home .business-tab:last-child{border-bottom:0}
+body.ttw-home .business-tab:focus-visible,body.ttw-home .business-pager button:focus-visible{outline:3px solid #e7313e;outline-offset:3px}
+body.ttw-home .business-photo{display:block;color:#fff}
+body.ttw-home .business-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+body.ttw-home .business-photo img.is-changing{animation:ttwPhotoChange .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes ttwPhotoChange{from{opacity:.35;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}
+body.ttw-home .business-pager button{border:1px solid #a9cdec;border-radius:50%;width:39px;height:39px;display:grid;place-items:center;color:#fff;background:transparent;font:20px Arial;cursor:pointer}
+body.ttw-home .business-pager button:hover{background:#fff;color:#0a3e76}
+body.ttw-home .investor{background:#fff}
+body.ttw-home .financial-card{background:#075596}
+body.ttw-home .sustain-side>a{border-bottom:1px solid #ffffff76;padding:19px 0;display:flex;align-items:center;gap:23px;color:#fff;transition:transform .25s}
+body.ttw-home .sustain-side>a:hover{transform:translateX(8px)}
+body.ttw-home .news{background:#f4f8fb}
+body.ttw-home .news-grid>a{display:flex;color:inherit;text-decoration:none}
+body.ttw-home .news-grid .lead-news{display:block;color:#fff}
+body.ttw-home .news-grid .news-card{flex-direction:column}
+body.ttw-home .news-grid>a:hover{box-shadow:0 17px 35px #103c6422}
+body.ttw-home .news-grid>a:focus-visible{outline:3px solid #e7313e;outline-offset:4px}
+body.ttw-home .lead-news>img{width:100%;height:100%;object-fit:cover}
+body.ttw-home .documents>a{color:#0a294d}
+body.ttw-home .documents>a:hover{color:#075497}
+body.ttw-home .bts-footer{background:#0b315b;color:#fff}
+body.ttw-home main#main .chip:before{background:#e7313e}
+body.ttw-home main#main .story-copy h2 em{font-style:normal}
+@media(max-width:800px){
+ body.ttw-home main#main .hero{height:calc(100svh - 68px)!important;min-height:620px;max-height:760px}
+ body.ttw-home .hero-video-c{object-position:center}
+ body.ttw-home .hero-inner{top:50%}
+ body.ttw-home .hero h1,body.ttw-home[lang=en] .hero h1{font-size:clamp(47px,12.2vw,58px)}
+ body.ttw-home .hero-rings{left:50%;top:-170px;width:760px;height:760px}
+ body.ttw-home .story{min-height:0}
+ body.ttw-home .business-tab{height:90px}
+ body.ttw-home .business-pager button{color:#fff}
+ body.ttw-home .financial-card{display:block}
+ body.ttw-home .financial-card .mini-metrics{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ffffff55;border-left:0;padding:20px 0 0}
+ body.ttw-home .news-grid>a{min-height:300px}
+ body.ttw-home .news-grid .lead-news{height:340px}
+}
+@media(max-width:430px){
+ body.ttw-home .hero h1{font-size:clamp(44px,11vw,52px)}
+ body.ttw-home .hero p{font-size:20px}
+ body.ttw-home .big-number strong{font-size:clamp(64px,18vw,78px)}
+ body.ttw-home .card-head small{font-size:13px}
+ body.ttw-home .news-card h3{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){body.ttw-home .hero-rings,body.ttw-home .hero h1 span,body.ttw-home .hero-label,body.ttw-home .hero p,body.ttw-home .hero .button{animation:none!important}body.ttw-home .business-photo img.is-changing{animation:none!important}}
